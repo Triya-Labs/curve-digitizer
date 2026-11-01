@@ -1,0 +1,58 @@
+{
+  "calculator.webp": {
+    "width": 816,
+    "height": 401
+  },
+  "calibration.webp": {
+    "width": 1056,
+    "height": 678
+  },
+  "colour-mask.webp": {
+    "width": 1056,
+    "height": 678
+  },
+  "crop.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "data-table.webp": {
+    "width": 816,
+    "height": 401
+  },
+  "export.webp": {
+    "width": 331,
+    "height": 360
+  },
+  "fit-code.webp": {
+    "width": 830,
+    "height": 400
+  },
+  "fitting.webp": {
+    "width": 816,
+    "height": 401
+  },
+  "guided-trace.webp": {
+    "width": 1056,
+    "height": 678
+  },
+  "home-samples.webp": {
+    "width": 1072,
+    "height": 465
+  },
+  "preprocessing.webp": {
+    "width": 1056,
+    "height": 678
+  },
+  "shortcuts.webp": {
+    "width": 745,
+    "height": 753
+  },
+  "workspace.webp": {
+    "width": 1366,
+    "height": 768
+  },
+  "x-step.webp": {
+    "width": 1056,
+    "height": 678
+  }
+}
