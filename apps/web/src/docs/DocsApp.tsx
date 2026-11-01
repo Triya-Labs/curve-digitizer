@@ -99,13 +99,14 @@ const useStyles = makeStyles({
     },
     '& svg': { flexShrink: 0, fontSize: '20px' },
   },
+  // The darker brand foreground keeps 4.5:1 on the tint, hovered or not (axe, WCAG 1.4.3).
   current: {
     backgroundColor: tokens.colorBrandBackground2,
-    color: tokens.colorBrandForeground1,
+    color: tokens.colorBrandForeground2,
     fontWeight: tokens.fontWeightSemibold,
     ':hover': {
-      backgroundColor: tokens.colorBrandBackground2Hover,
-      color: tokens.colorBrandForeground1,
+      backgroundColor: tokens.colorBrandBackground2,
+      color: tokens.colorBrandForeground2,
     },
   },
   main: {

@@ -68,6 +68,11 @@ test.describe('docs pages', () => {
     await expect(page.getByRole('note', { name: 'Note' })).toContainText('Chromium');
     await expect(page.getByRole('note', { name: 'Tip' })).toContainText('Ctrl+Z');
     await expect(page.getByRole('img', { name: /six numbered badges/ })).toBeVisible();
+    // The current page's link keeps its contrast under the pointer too.
+    await page
+      .getByRole('navigation', { name: 'Documentation' })
+      .getByRole('link', { name: 'Getting started' })
+      .hover();
     expect((await axe(page).withTags(WCAG_AA).analyze()).violations).toEqual([]);
 
     await steps.filter({ hasText: 'Calibrate' }).click();
