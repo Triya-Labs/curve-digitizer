@@ -119,7 +119,8 @@ test.describe('docs pages', () => {
     { width: 1366, height: 768 },
     { width: 768, height: 1024 },
   ]) {
-    test(`fits a ${String(viewport.width)} × ${String(viewport.height)} window`, async ({ page }) => {
+    // "x", not "×": the title names the WebKit profile folder, and WebKit cannot parse a non-ASCII path.
+    test(`fits a ${String(viewport.width)}x${String(viewport.height)} window`, async ({ page }) => {
       await page.setViewportSize(viewport);
       for (const slug of ['getting-started', 'digitizing', 'fitting']) {
         await page.goto(`/docs/${slug}`);
