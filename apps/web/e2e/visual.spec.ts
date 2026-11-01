@@ -123,4 +123,20 @@ test.describe('visual', () => {
     await animationsSettled(page);
     await expect(page).toHaveScreenshot('graph-1366.png', shot(page));
   });
+
+  test('docs pages at 1366×768: step cards, callouts and numbered steps', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/docs/getting-started');
+    await expect(page.getByRole('list', { name: 'The four steps' })).toBeVisible();
+    await animationsSettled(page);
+    await expect(page).toHaveScreenshot('docs-getting-started-1366.png', shot(page));
+
+    await page.goto('/docs/calibration');
+    const tip = page.getByRole('note', { name: 'Tip' });
+    await tip.evaluate((el) => {
+      el.scrollIntoView({ block: 'center' });
+    });
+    await animationsSettled(page);
+    await expect(page).toHaveScreenshot('docs-calibration-1366.png', shot(page));
+  });
 });

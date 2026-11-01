@@ -31,6 +31,7 @@ pnpm install
 pnpm dev          # http://localhost:5173
 pnpm check        # lint + typecheck + test + build
 pnpm test:e2e     # Playwright
+pnpm docs:screenshots  # regenerate the /docs screenshots from the app
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). This repository is developed largely by Claude Code agent threads following [CLAUDE.md](CLAUDE.md); human and agent contributors follow the same rules.

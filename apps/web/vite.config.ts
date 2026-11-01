@@ -35,8 +35,9 @@ export default defineConfig({
       injectRegister: false,
       manifest,
       workbox: {
-        // Core-first (ARCHITECTURE §10): precache the app shell and its chunks so a reload works offline.
-        globPatterns: ['**/*.{html,js,css,wasm,svg,png,webmanifest,woff2}'],
+        // Core-first (ARCHITECTURE §10): precache the app shell and its chunks so a reload works offline, with
+        // the docs' screenshots and the sample previews (WebP), so /docs and the home screen are whole offline.
+        globPatterns: ['**/*.{html,js,css,wasm,svg,png,webp,webmanifest,woff2}'],
         // PDFium is runtime-cached on first PDF open instead, so first load stays small.
         globIgnores: ['**/*pdfium*'],
         runtimeCaching: [

@@ -289,6 +289,8 @@ interface Zoomed {
   readonly src: string;
   readonly alt: string;
   readonly caption: string;
+  /** The figure's button, which gets focus back when the picture closes. */
+  readonly from: HTMLElement;
 }
 
 function PageArticle({
@@ -304,13 +306,14 @@ function PageArticle({
   // Screenshots are buttons inside the rendered HTML; one listener here opens any of them full size.
   const onClick = (event: MouseEvent<HTMLElement>) => {
     if (!(event.target instanceof Element)) return;
-    const button = event.target.closest('button[data-zoom]');
+    const button = event.target.closest<HTMLElement>('button[data-zoom]');
     const img = button?.querySelector('img');
-    if (!img) return;
+    if (!button || !img) return;
     onZoom({
       src: img.getAttribute('src') ?? '',
       alt: img.alt,
-      caption: button?.closest('figure')?.querySelector('figcaption')?.textContent ?? '',
+      caption: button.closest('figure')?.querySelector('figcaption')?.textContent ?? '',
+      from: button,
     });
   };
 
@@ -367,6 +370,10 @@ export default function DocsApp({ slug }: DocsAppProps) {
   const styles = useStyles();
   const page = docPage(slug);
   const [zoomed, setZoomed] = useState<Zoomed | null>(null);
+  const close = () => {
+    zoomed?.from.focus();
+    setZoomed(null);
+  };
 
   useEffect(() => {
     document.title = `${page?.title ?? 'Page not found'} · Curve Digitizer docs`;
@@ -436,22 +443,18 @@ export default function DocsApp({ slug }: DocsAppProps) {
       <Dialog
         open={zoomed !== null}
         onOpenChange={(_, data) => {
-          if (!data.open) setZoomed(null);
+          if (!data.open) close();
         }}
       >
         <DialogSurface className={styles.zoomSurface}>
           <DialogBody>
             <DialogTitle>{zoomed && zoomed.caption !== '' ? zoomed.caption : zoomed?.alt}</DialogTitle>
-            <DialogContent>
+            {/* Focusable: a tall picture scrolls, and the keyboard must be able to scroll it. */}
+            <DialogContent tabIndex={0} role="region" aria-label="Full-size picture">
               {zoomed && <img src={zoomed.src} alt={zoomed.alt} className={styles.zoomImage} />}
             </DialogContent>
             <DialogActions>
-              <Button
-                appearance="primary"
-                onClick={() => {
-                  setZoomed(null);
-                }}
-              >
+              <Button appearance="primary" onClick={close}>
                 Close
               </Button>
             </DialogActions>
