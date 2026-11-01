@@ -131,11 +131,12 @@ test.describe('visual', () => {
     await animationsSettled(page);
     await expect(page).toHaveScreenshot('docs-getting-started-1366.png', shot(page));
 
+    // Numbered steps, keycaps and a callout, at the top of the page so no scroll offset is involved. The
+    // screenshot above them goes: scaled to the column it is a fractional number of pixels tall, which puts
+    // everything below it between pixels, where text rasterises differently from machine to machine.
     await page.goto('/docs/calibration');
-    const tip = page.getByRole('note', { name: 'Tip' });
-    await tip.evaluate((el) => {
-      el.scrollIntoView({ block: 'center' });
-    });
+    await page.addStyleTag({ content: 'article figure { display: none !important; }' });
+    await expect(page.getByRole('note', { name: 'Tip' })).toBeInViewport();
     await animationsSettled(page);
     await expect(page).toHaveScreenshot('docs-calibration-1366.png', shot(page));
   });
