@@ -123,4 +123,21 @@ test.describe('visual', () => {
     await animationsSettled(page);
     await expect(page).toHaveScreenshot('graph-1366.png', shot(page));
   });
+
+  test('docs pages at 1366×768: step cards, callouts and numbered steps', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto('/docs/getting-started');
+    await expect(page.getByRole('list', { name: 'The four steps' })).toBeVisible();
+    await animationsSettled(page);
+    await expect(page).toHaveScreenshot('docs-getting-started-1366.png', shot(page));
+
+    // Numbered steps, keycaps and a callout, at the top of the page so no scroll offset is involved. The
+    // screenshot above them goes: scaled to the column it is a fractional number of pixels tall, which puts
+    // everything below it between pixels, where text rasterises differently from machine to machine.
+    await page.goto('/docs/calibration');
+    await page.addStyleTag({ content: 'article figure { display: none !important; }' });
+    await expect(page.getByRole('note', { name: 'Tip' })).toBeInViewport();
+    await animationsSettled(page);
+    await expect(page).toHaveScreenshot('docs-calibration-1366.png', shot(page));
+  });
 });

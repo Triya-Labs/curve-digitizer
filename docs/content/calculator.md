@@ -1,6 +1,11 @@
 # Calculator and comparing curves
 
-The **Calculator** tab of the dock under the canvas reads values off every curve of the graph at once. Type one or more X values, separated by commas or spaces, and the table gives each function dataset's Y at each X. Calibrate the graph first: the calculator works in calibrated values.
+The **Calculator** tab of the dock under the canvas reads values off every curve of the graph at once. Type one or more X values, separated by commas or spaces, and the table gives each function dataset's Y at each X.
+
+![The Calculator tab: X values 20, 40, 60 and 80, the head of Pumps A, B and C at each, and the columns A − B and A / B comparing Pump A with Pump B](images/calculator.webp "The calculator at four X values, comparing Pump A with Pump B.")
+
+> [!IMPORTANT]
+> Calibrate the graph first: the calculator works in calibrated values.
 
 ## Where the values come from
 

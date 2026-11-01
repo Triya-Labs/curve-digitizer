@@ -51,6 +51,12 @@ test.describe('PWA', () => {
     // Deep links fall back to the precached shell too.
     await page.goto(`${host.origin}docs/calibration`);
     await expect(page.getByRole('heading', { level: 1, name: 'Calibration' })).toBeVisible();
+    // Its screenshots are precached with it.
+    const screenshot = page.getByRole('figure').first().getByRole('img');
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => screenshot.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
   });
 
   test('says "Ready offline" once the shell, then PDF support, are cached', async ({ page }) => {

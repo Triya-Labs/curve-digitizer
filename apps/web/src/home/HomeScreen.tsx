@@ -17,17 +17,14 @@ import {
 } from '@fluentui/react-components';
 import {
   AddRegular,
-  ArrowDownloadRegular,
   ArrowUploadRegular,
-  CropRegular,
-  DataScatterRegular,
   DeleteRegular,
   FolderOpenRegular,
   ImageSparkleRegular,
   LockClosedRegular,
-  RulerRegular,
 } from '@fluentui/react-icons';
-import { type ReactElement, useState } from 'react';
+import { useState } from 'react';
+import { WORKFLOW_STEPS } from '../help/workflow';
 import { OpenFileButton } from '../input/OpenFileButton';
 import { useWorkspace, useWorkspaceState } from '../session/context';
 import type { ProjectSummary } from '../storage/repository';
@@ -48,28 +45,6 @@ const PREVIEWS: Readonly<Record<string, string>> = {
 };
 
 /** The four steps of the getting-started guide (PRD §4.11), as the home screen introduces them. */
-const STEPS: readonly { readonly title: string; readonly text: string; readonly icon: ReactElement }[] = [
-  {
-    title: 'Crop',
-    text: 'Open a PDF and drag a rectangle around the graph. It is rendered at up to 600 DPI.',
-    icon: <CropRegular />,
-  },
-  {
-    title: 'Calibrate',
-    text: 'Click two labelled ticks on each axis and type their values. Linear and log axes.',
-    icon: <RulerRegular />,
-  },
-  {
-    title: 'Digitize',
-    text: 'Click points, trace a curve, or pick it by colour. Points snap to the line.',
-    icon: <DataScatterRegular />,
-  },
-  {
-    title: 'Export',
-    text: 'CSV, Excel with live formulas, or a fitted equation as code in six languages.',
-    icon: <ArrowDownloadRegular />,
-  },
-];
 
 const useStyles = makeStyles({
   scroll: {
@@ -306,7 +281,7 @@ export function HomeScreen({ onFiles }: HomeScreenProps) {
             How it works
           </Title3>
           <ol className={styles.grid} aria-labelledby="how-heading">
-            {STEPS.map((step, i) => (
+            {WORKFLOW_STEPS.map((step, i) => (
               <li key={step.title} className={styles.card}>
                 <div className={styles.step}>
                   <span className={styles.stepIcon} aria-hidden="true">

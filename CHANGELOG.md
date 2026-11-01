@@ -4,6 +4,11 @@ All notable user-visible changes. Format: Keep a Changelog; versioning: SemVer (
 
 ## Unreleased
 
+### Changed
+
+- The docs pages (/docs) are now visual: screenshots of the app on every page (click one to see it full size), an annotated tour of the workspace, cards for the four steps and for each tool with its key, numbered steps, keycaps for shortcuts, and Note, Tip, Important, Warning and Caution boxes. The page list is grouped, with an icon for each page, and each page links to the previous and next one.
+- The docs screenshots and the sample previews are saved for offline use with the rest of the app.
+
 ## [0.4.0] - 2026-10-31
 
 Laptop-ready UI: every control keeps its size from 768 px tablets to 1920 px desktops, Ctrl/pinch zoom works on the PDF page and the graph instead of the whole app, and a redesigned home screen, header, sidebar and panels. Layout checks at seven window sizes and screenshot comparisons now run in CI (ADR 47, `docs/UX_STUDY.md`).
