@@ -6,12 +6,14 @@ Pre-processing cleans up a graph's image for the tracers without changing the im
 
 The **Pre-processing** panel is in the inspector, below **Points**.
 
+![The 1970s scan after Enhance for tracing: the yellowed paper is white, the grid is faint and the specks are gone, and the panel lists Grayscale, Despeckle, Suppress grid lines and Contrast](images/preprocessing.webp "Enhance for tracing on a tilted 1970s scan, with Show processed image on.")
+
 - **Enhance for tracing** replaces the stack with a preset for scans and busy charts: Grayscale, Despeckle, Suppress grid lines and an automatic contrast stretch. It also turns on the preview.
 - **Add filter** appends a filter to the bottom of the stack. Each filter has its settings under its name, and buttons to move it up or down or remove it.
 - **Show processed image** swaps the canvas to the processed image, so you can compare before and after. It is computed in the background and updates as you change settings. Turn it off to see the original again.
 - On a chart with a dark background the panel suggests **Add Invert**.
 
-Every change to the stack can be undone with Ctrl+Z.
+Every change to the stack can be undone with <kbd>Ctrl+Z</kbd>.
 
 ## Filters
 
@@ -26,6 +28,7 @@ Every change to the stack can be undone with Ctrl+Z.
 | Suppress grid lines | Finds long straight horizontal and vertical lines, even on a slightly tilted scan, and paints them in the paper colour. Where a curve crosses a grid line the curve's pixels are kept. | Minimum run (px): only straight lines at least this long are removed. Tolerance (px): gaps a line may have (dotted grids), and extra width allowed before a crossing counts as a curve. |
 | Isolate colour | Keeps only pixels close to one colour and turns the rest white, so a single curve of a multi-colour chart stands out. | Colour, tolerance (ΔE; about 2 is a just-visible difference). |
 
-A curve segment that is itself straight and level (or vertical) for longer than the **Minimum run** looks like a grid line and is removed too. If a flat part of a curve disappears, raise the minimum run above its length; grid lines usually span the whole plot.
+> [!WARNING]
+> A curve segment that is itself straight and level (or vertical) for longer than the **Minimum run** looks like a grid line and is removed too. If a flat part of a curve disappears, raise the minimum run above its length; grid lines usually span the whole plot.
 
 Filters that this version does not recognise, for example in a project saved by a newer version, are kept in the project but skipped.

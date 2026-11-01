@@ -2,13 +2,15 @@
 
 The table under the canvas lists the points of the active dataset, in calibrated units and in image pixels.
 
+![The Table tab of the data dock: Pump A with 66 points, one row each with its calibrated values, uncertainty, pixel position, origin and an Excluded tick box](images/data-table.webp "The Table tab of the data dock, under the canvas.")
+
 ## Editing values
 
-Focus a cell and press Enter or F2, or start typing a number. Enter keeps the edit and moves down, Tab moves right, Esc cancels. Editing a calibrated value moves the point to match.
+Focus a cell and press <kbd>Enter</kbd> or <kbd>F2</kbd>, or start typing a number. <kbd>Enter</kbd> keeps the edit and moves down, <kbd>Tab</kbd> moves right, <kbd>Esc</kbd> cancels. Editing a calibrated value moves the point to match.
 
 ## Excluding points
 
-Tick **Excluded** to keep a point but leave it out of curve fits ([Fitting curves](fitting.md)). Exports still include it, flagged in an `excluded_from_fit` column. Space toggles it on a focused Excluded cell.
+Tick **Excluded** to keep a point but leave it out of curve fits ([Fitting curves](fitting.md)). Exports still include it, flagged in an `excluded_from_fit` column. <kbd>Space</kbd> toggles it on a focused Excluded cell.
 
 ## Uncertainty
 
@@ -22,8 +24,11 @@ Once the dataset has a fit, the **Residual** column shows each point's distance 
 
 ## Copying
 
-**Copy table** (or Ctrl+C) copies the selected rows, or the whole table, as tab-separated text at full precision. It pastes into Excel or a spreadsheet as columns.
+**Copy table** (or <kbd>Ctrl+C</kbd>) copies the selected rows, or the whole table, as tab-separated text at full precision.
+
+> [!TIP]
+> It pastes into Excel or any spreadsheet as columns.
 
 ## Keyboard
 
-Arrow keys, Page Up and Page Down move between cells; Home and End go to the first or last column, and with Ctrl to the first or last cell. Space selects the row.
+Arrow keys, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> move between cells; <kbd>Home</kbd> and <kbd>End</kbd> go to the first or last column, and with <kbd>Ctrl</kbd> to the first or last cell. <kbd>Space</kbd> selects the row.

@@ -95,7 +95,7 @@ async function addTracedPoints(page: Page): Promise<void> {
 }
 
 /** Scrolls the inspector so a panel starts at its top. */
-async function inspectorAt(page: Page, panel: Locator): Promise<void> {
+async function inspectorAt(panel: Locator): Promise<void> {
   await panel.evaluate((el) => {
     el.scrollIntoView({ block: 'start' });
   });
@@ -139,7 +139,8 @@ async function annotate(page: Page, marks: readonly { readonly at: Vec2 }[]): Pr
           width: '28px',
           height: '28px',
           borderRadius: '50%',
-          background: '#c4314b',
+          // Fluent's brand blue, as the numbered list under the picture in the docs.
+          background: '#0f6cbd',
           color: '#fff',
           font: '600 15px/28px "Segoe UI", Inter, "Liberation Sans", sans-serif',
           textAlign: 'center',
@@ -251,7 +252,7 @@ test('calibration', async ({ page }) => {
   await page.keyboard.press('c');
   const calibration = page.getByRole('region', { name: 'Calibration' });
   await expect(calibration.getByTestId('calibration-status')).toHaveText('Calibrated');
-  await inspectorAt(page, calibration);
+  await inspectorAt(calibration);
   await save(page, 'calibration', await canvasAndInspector(page));
 });
 
@@ -259,7 +260,7 @@ test('guided trace', async ({ page }) => {
   await openSample(page, 'Pump curves');
   await tracePumpA(page);
   const panel = page.getByRole('region', { name: 'Guided trace' });
-  await inspectorAt(page, panel);
+  await inspectorAt(panel);
   await save(page, 'guided-trace', await canvasAndInspector(page));
 });
 
@@ -272,7 +273,7 @@ test('colour mask', async ({ page }) => {
   await expect(panel.getByRole('list', { name: 'Curves found' }).getByRole('checkbox').first()).toBeVisible({
     timeout: 15_000,
   });
-  await inspectorAt(page, panel);
+  await inspectorAt(panel);
   await save(page, 'colour-mask', await canvasAndInspector(page));
 });
 
@@ -286,7 +287,7 @@ test('x-step', async ({ page }) => {
   const xstep = op('vector-clean', 'xstep-d1');
   await clickImage(page, xstep.start ?? [0, 0]);
   await expect(panel.getByRole('status')).toHaveText(/\d+ points\./, { timeout: 15_000 });
-  await inspectorAt(page, panel);
+  await inspectorAt(panel);
   await save(page, 'x-step', await canvasAndInspector(page));
 });
 
@@ -297,7 +298,7 @@ test('pre-processing', async ({ page }) => {
   await expect(panel.getByRole('switch', { name: 'Show processed image' })).toBeChecked();
   await expect(graphCanvas(page)).toHaveAttribute('data-state', 'ready', { timeout: 15_000 });
   await page.waitForTimeout(1500);
-  await inspectorAt(page, panel);
+  await inspectorAt(panel);
   await save(page, 'preprocessing', await canvasAndInspector(page));
 });
 

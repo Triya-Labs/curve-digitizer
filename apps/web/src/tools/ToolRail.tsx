@@ -1,18 +1,8 @@
 import { makeStyles, ToggleButton, Tooltip, tokens } from '@fluentui/react-components';
-import {
-  ColorLineRegular,
-  CursorRegular,
-  DataScatterRegular,
-  HandRightRegular,
-  PenSparkleRegular,
-  PinRegular,
-  RulerRegular,
-  TargetRegular,
-  ZoomFitRegular,
-} from '@fluentui/react-icons';
-import type { ReactElement } from 'react';
+import { PinRegular, ZoomFitRegular } from '@fluentui/react-icons';
 import { UndoButtons } from '../history/UndoButtons';
-import { type ToolId, useUiStore } from '../ui/uiStore';
+import { useUiStore } from '../ui/uiStore';
+import { RAIL_TOOLS } from './railTools';
 
 const useStyles = makeStyles({
   rail: {
@@ -33,24 +23,6 @@ const useStyles = makeStyles({
     flexGrow: 1,
   },
 });
-
-interface RailTool {
-  readonly id: ToolId;
-  readonly label: string;
-  readonly shortcut: string;
-  readonly icon: ReactElement;
-}
-
-/** Tools in rail order; their single-key shortcuts are handled by useToolShortcuts. */
-export const RAIL_TOOLS: readonly RailTool[] = [
-  { id: 'select', label: 'Select', shortcut: 'V', icon: <CursorRegular /> },
-  { id: 'point', label: 'Add points', shortcut: 'P', icon: <TargetRegular /> },
-  { id: 'pan', label: 'Pan', shortcut: 'H', icon: <HandRightRegular /> },
-  { id: 'calibrate', label: 'Calibrate', shortcut: 'C', icon: <RulerRegular /> },
-  { id: 'trace', label: 'Guided trace', shortcut: 'T', icon: <PenSparkleRegular /> },
-  { id: 'mask', label: 'Colour mask', shortcut: 'M', icon: <ColorLineRegular /> },
-  { id: 'xstep', label: 'X-step', shortcut: 'X', icon: <DataScatterRegular /> },
-];
 
 export function ToolRail() {
   const styles = useStyles();

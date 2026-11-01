@@ -1,8 +1,13 @@
 # Fitting curves
 
-The **Fit** tab of the dock under the canvas fits an equation to the active dataset. Fits are made on calibrated values, so calibrate the graph first; the dataset must be a function dataset (one Y per X) with at least three points that are not excluded.
+The **Fit** tab of the dock under the canvas fits an equation to the active dataset.
+
+> [!IMPORTANT]
+> Fits are made on calibrated values, so calibrate the graph first. The dataset must be a function dataset (one Y per X) with at least three points that are not excluded.
 
 ## Recommend fits
+
+![The Fit tab after Recommend fits: three candidates with R², RMSE and ΔAICc, the first marked Recommended, and a plot of its residuals beside the list](images/fitting.webp "Recommend fits lists three candidates; the residuals of the selected one are plotted on the right.")
 
 **Recommend fits** tries every model and ranks them by AICc, a score that rewards a close fit but charges for each extra coefficient, so a 9th-degree polynomial does not win just by wiggling through the noise. Three candidates are listed:
 
@@ -11,7 +16,8 @@ The **Fit** tab of the dock under the canvas fits an equation to the active data
 
 Click a candidate to preview it: it is drawn dashed over the image and its residuals (point minus fit) are plotted beside the list. **Use this fit** keeps it for the dataset and draws it solid; **Discard** drops the candidates. A kept fit can be undone like any other change, and **Remove fit** takes it away.
 
-A candidate marked **Oscillates** swings well away from the points between them, typically a high-degree polynomial across a gap in the data; prefer another model.
+> [!WARNING]
+> A candidate marked **Oscillates** swings well away from the points between them, typically a high-degree polynomial across a gap in the data; prefer another model.
 
 ## Choosing a model yourself
 
@@ -43,6 +49,8 @@ If points are added, removed or excluded after a fit was kept, the panel says so
 Every fit records the X range of the points it was made from. The curve is drawn over that range only; outside it a fit is an extrapolation.
 
 ## Code for your fit
+
+![The Code dialog for Pump A: tabs for Python, JavaScript, Excel formula, VBA, MATLAB and C/C++, the Python function, and Copy and Download buttons](images/fit-code.webp "The Code dialog: the kept fit as a function in six languages.")
 
 **Code** next to the kept fit shows the fit as ready-to-paste code in Python (NumPy), JavaScript, an Excel formula, a VBA function, MATLAB (or GNU Octave) and C/C++. **Copy** puts it on the clipboard and **Download** saves it as a file named after the dataset (for example `pump_b.py`). The code is made on your device, like everything else.
 

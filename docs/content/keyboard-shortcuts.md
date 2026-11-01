@@ -1,6 +1,8 @@
 # Keyboard shortcuts
 
-Press **?** anywhere in the app to show this list. Every action can be done from the keyboard.
+Press <kbd>?</kbd> anywhere in the app to show this list. Every action can be done from the keyboard.
+
+![The Keyboard shortcuts dialog, with groups for Anywhere, Tools, Graph canvas and PDF page](images/shortcuts.webp "The shortcut list the ? key opens in the app.")
 
 ## Anywhere
 
