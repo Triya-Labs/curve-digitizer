@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: staging
-      url: https://tonnage-staging.openengtools.com
+      url: https://curve-digitizer-staging.openengtools.com
     steps:
       # Until the owner has added the Cloudflare secrets (docs/DEPLOY.md, part 3) this workflow
       # skips the deploy with a warning instead of failing every push to main.
