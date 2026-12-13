@@ -1,11 +1,34 @@
-# Cloudflare Workers static assets for curve-digitizer.openengtools.com (docs/DEPLOY.md, ADR 46).
+# Cloudflare Workers static assets for Curve Digitizer (docs/DEPLOY.md, ADR 46, ADR 48).
 # Static files only: no Worker script, no bindings. Response headers come from apps/web/dist/_headers.
+#
+# Two Workers, both deployed by GitHub Actions with `wrangler deploy`:
+#   production  `npx wrangler deploy`                -> Worker "curve-digitizer"          (.github/workflows/release.yml, on a v* tag)
+#   staging     `npx wrangler deploy --env staging`  -> Worker "curve-digitizer-staging"  (.github/workflows/deploy-staging.yml, on main)
+#
+# The custom domains below are the single source of truth: each deploy attaches exactly these
+# hostnames to its Worker and creates their DNS records. The zone (openengtools.com) must be on
+# Cloudflare in the same account. Change a hostname here, not in the dashboard.
 name = "curve-digitizer"
 compatibility_date = "2026-10-01"
 # Wrangler's own usage reporting stays off, as for everything else in this project.
 send_metrics = false
+# Keep the <name>.<account>.workers.dev address working next to the custom domain (Wrangler turns it
+# off by default once a custom domain is configured).
+workers_dev = true
 
 [assets]
 directory = "./apps/web/dist"
 # Unknown paths (the /docs/<page> deep links on a first visit) get index.html.
 not_found_handling = "single-page-application"
+
+[[routes]]
+pattern = "curve-digitizer.openengtools.com"
+custom_domain = true
+
+[env.staging]
+name = "curve-digitizer-staging"
+workers_dev = true
+
+[[env.staging.routes]]
+pattern = "tonnage-staging.openengtools.com"
+custom_domain = true
