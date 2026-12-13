@@ -3,13 +3,13 @@
 This is a click-by-click guide for the repository owner. It assumes no earlier experience with GitHub Actions or Cloudflare. Plan about 30 minutes the first time, plus waiting time if your domain is not on Cloudflare yet.
 
 > [!IMPORTANT]
-> **Staging hostname.** Staging lives at `tonnage-staging.openengtools.com` (confirmed by the owner, 2026-12-13). If anything else already uses that hostname, the first staging deploy **takes it over**; Part 1, step 6 shows how to check. To move staging later, change the `pattern` under `[[env.staging.routes]]` in `wrangler.toml` and the `url` in `.github/workflows/deploy-staging.yml`.
+> **Hostnames.** If anything else already uses `curve-digitizer.openengtools.com` or `curve-digitizer-staging.openengtools.com`, the first deploy **takes that hostname over**; Part 1, step 6 shows how to check. To move staging later, change the `pattern` under `[[env.staging.routes]]` in `wrangler.toml` and the `url` in `.github/workflows/deploy-staging.yml`.
 
 ## What you get
 
 | | Staging | Production |
 |---|---|---|
-| Address | https://tonnage-staging.openengtools.com | https://curve-digitizer.openengtools.com |
+| Address | https://curve-digitizer-staging.openengtools.com | https://curve-digitizer.openengtools.com |
 | Also at | `curve-digitizer-staging.<your-subdomain>.workers.dev` | `curve-digitizer.<your-subdomain>.workers.dev` |
 | Cloudflare Worker | `curve-digitizer-staging` | `curve-digitizer` |
 | Updated when | anything is merged into `main` | you publish a release with a tag like `v0.5.0` |
@@ -39,7 +39,7 @@ The custom addresses only work if `openengtools.com` is a zone in **the same Clo
 3. **If `openengtools.com` is listed with status Active:** skip to step 6.
 4. **If it is not listed:** click **Add a domain** (also called **Onboard a domain**), type `openengtools.com`, keep **Quick scan for DNS records** selected, click **Continue**, choose the **Free** plan, click **Continue**, review the imported DNS records, click **Continue to activation**.
 5. Cloudflare now shows **two nameservers** (like `ada.ns.cloudflare.com`). Sign in where you bought the domain (the registrar), find **Nameservers** for `openengtools.com`, choose **Custom nameservers**, replace the existing ones with Cloudflare's two, and save. Back in Cloudflare click **Check nameservers now**. Activation can take from minutes to a day; Cloudflare emails you when the zone is **Active**. Do not continue to Part 5 until it is.
-6. **Check the two hostnames are free.** Click `openengtools.com` → **DNS** → **Records**. In the search box type `tonnage-staging`, then `curve-digitizer`.
+6. **Check the two hostnames are free.** Click `openengtools.com` → **DNS** → **Records**. In the search box type `curve-digitizer`; that finds both `curve-digitizer` and `curve-digitizer-staging`.
    - Nothing found, or a record whose **Content** says `Worker` with the name `curve-digitizer` / `curve-digitizer-staging`: fine.
    - Any other record (for example a `CNAME` pointing to another site): that hostname is in use. Either pick another staging name (see the note at the top) or delete that record if you are sure it is unused. The deploy would replace it otherwise.
 
@@ -89,7 +89,7 @@ The next merge into `main` deploys staging by itself. To do it right now:
 2. In the left list click **Deploy staging**.
 3. On the right click **Run workflow** → keep **Branch: main** → click the green **Run workflow**.
 4. After a few seconds a new run appears. Click it to watch. It takes about 3 minutes. A green tick means it worked.
-5. Open https://tonnage-staging.openengtools.com. The very first time, the address can take a few minutes to start working while Cloudflare issues its certificate; the `workers.dev` address printed at the end of the **deploy to Cloudflare (staging)** step works straight away.
+5. Open https://curve-digitizer-staging.openengtools.com. The very first time, the address can take a few minutes to start working while Cloudflare issues its certificate; the `workers.dev` address printed at the end of the **deploy to Cloudflare (staging)** step works straight away.
 
 If the run is green but says **Staging not deployed** in a yellow box, the secrets from Part 3 are missing or misspelled.
 

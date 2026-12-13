@@ -30,5 +30,5 @@ name = "curve-digitizer-staging"
 workers_dev = true
 
 [[env.staging.routes]]
-pattern = "tonnage-staging.openengtools.com"
+pattern = "curve-digitizer-staging.openengtools.com"
 custom_domain = true
