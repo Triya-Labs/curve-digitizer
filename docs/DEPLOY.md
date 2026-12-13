@@ -77,7 +77,7 @@ Until now Cloudflare built every push itself (Workers Builds) and put `main` str
 
 1. Cloudflare dashboard → **Workers & Pages** → click **curve-digitizer**.
 2. Click **Settings**, then **Builds** (in the list on the left of the settings page).
-3. Next to the connected repository, click **Disconnect** and confirm.
+3. Next to the connected repository, click **Disconnect** and confirm. If the page says no repository is connected (for example after the repository moved to the Triya-Labs organization), there is nothing to do.
 
 The site stays online: disconnecting only stops new builds. Pull requests will no longer get the two "Workers Builds" checks; the normal CI checks stay.
 
